@@ -79,6 +79,46 @@ test_groups:
   name: 5.0-aws-ovn-conformance-ccm
 - gcs_prefix: test-platform-results/logs/periodic-ci-openshift-hypershift-release-5.0-periodics-e2e-aws-ovn-conformance-techpreview
   name: 5.0-aws-ovn-conformance-techpreview
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-powervs-ovn
+  name: 5.1-powervs
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-kubevirt-aws-ovn-csi
+  name: 5.1-kubevirt-conformance
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-ovn-proxy-conformance
+  name: 5.1-aws-ovn-proxy-conformance
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-ovn-conformance-serial
+  name: 5.1-aws-ovn-conformance-serial
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-ovn-conformance
+  name: 5.1-aws-ovn-conformance
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-ovn
+  name: 5.1-aws-ovn
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-multi
+  name: 5.1-aws-multi
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-upgrade
+  name: 5.1-aws-upgrade
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aks
+  name: 5.1-aks
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-azure-aks-ovn-conformance
+  name: 5.1-aks-ovn-conformance
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-openstack-aws
+  name: 5.1-openstack-aws
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-openstack-aws-conformance
+  name: 5.1-openstack-aws-conformance
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-openstack-aws-csi-cinder
+  name: 5.1-openstack-aws-csi-cinder
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-openstack-aws-csi-manila
+  name: 5.1-openstack-aws-csi-manila
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-v2-azure-self-managed
+  name: 5.1-v2-azure-self-managed
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-v2-gke
+  name: 5.1-v2-gke
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-v2-aws
+  name: 5.1-v2-aws
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-ovn-conformance-fips
+  name: 5.1-aws-ovn-conformance-fips
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-ovn-conformance-ccm
+  name: 5.1-aws-ovn-conformance-ccm
+- gcs_prefix: test-platform-results-public/logs/periodic-ci-openshift-hypershift-release-5.1-periodics-e2e-aws-ovn-conformance-techpreview
+  name: 5.1-aws-ovn-conformance-techpreview
 - gcs_prefix: test-platform-results/logs/periodic-ci-openshift-hypershift-release-4.22-periodics-e2e-powervs
   name: 4.22-powervs
 - gcs_prefix: test-platform-results/logs/periodic-ci-openshift-hypershift-release-4.22-periodics-e2e-kubevirt-conformance
@@ -503,6 +543,126 @@ dashboards:
     results_url_template:
       url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
     test_group_name: 5.0-aws-ovn-conformance-techpreview
+  - name: 5.1-powervs
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-powervs
+  - name: 5.1-kubevirt-conformance
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-kubevirt-conformance
+  - name: 5.1-aws-ovn-proxy-conformance
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-ovn-proxy-conformance
+  - name: 5.1-aws-ovn-conformance-serial
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-ovn-conformance-serial
+  - name: 5.1-aws-ovn-conformance
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-ovn-conformance
+  - name: 5.1-aws-ovn
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-ovn
+  - name: 5.1-aws-multi
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-multi
+  - name: 5.1-aws-upgrade
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-upgrade
+  - name: 5.1-aks
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aks
+  - name: 5.1-aks-ovn-conformance
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aks-ovn-conformance
+  - name: 5.1-openstack-aws
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-openstack-aws
+  - name: 5.1-openstack-aws-conformance
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-openstack-aws-conformance
+  - name: 5.1-openstack-aws-csi-cinder
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-openstack-aws-csi-cinder
+  - name: 5.1-openstack-aws-csi-manila
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-openstack-aws-csi-manila
+  - name: 5.1-v2-azure-self-managed
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-v2-azure-self-managed
+  - name: 5.1-v2-gke
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-v2-gke
+  - name: 5.1-v2-aws
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-v2-aws
+  - name: 5.1-aws-ovn-conformance-fips
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-ovn-conformance-fips
+  - name: 5.1-aws-ovn-conformance-ccm
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-ovn-conformance-ccm
+  - name: 5.1-aws-ovn-conformance-techpreview
+    open_test_template:
+      url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
+    results_url_template:
+      url: https://prow.ci.openshift.org/job-history/<gcs_prefix>
+    test_group_name: 5.1-aws-ovn-conformance-techpreview
   - name: 4.22-powervs
     open_test_template:
       url: https://prow.ci.openshift.org/view/gs/<gcs_prefix>/<changelist>
